@@ -5,30 +5,42 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Privacy Policy — My Reels</title>
   <style>
+    /* My Reels sticker sheet tokens (docs/NEW_DESIGN.md) */
     :root {
-      --bg: #FFFFFF;
-      --card: #FFFFFF;
-      --surface: #F1F5F9;
-      --border: #E2E8F0;
-      --primary: #4F46E5;
-      --primary-light: #6366F1;
-      --primary-dark: #4338CA;
-      --text-main: #0F172A;
-      --text-sub: #475569;
-      --text-muted: #64748B;
+      --bg: #EDF0F5;          /* Ground */
+      --card: #FFFFFF;        /* Surface */
+      --surface: #F4F6F9;     /* Field */
+      --border: #D5DAE3;      /* Line */
+      --yellow: #FFD23F;      /* Action yellow */
+      --yellow-soft: rgba(255, 210, 63, 0.18);
+      --ink: #161B1D;         /* Ink on yellow */
+      --text-main: #161B1D;   /* Ink */
+      --text-sub: #4F5664;    /* Ink 2 */
+      --text-muted: #8A92A0;  /* Hint */
+      --shadow: 0 10px 30px rgba(22, 27, 29, 0.07);
     }
-
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #121419;
+        --card: #1C1F26;
+        --surface: #252932;
+        --border: #343A47;
+        --yellow-soft: rgba(255, 210, 63, 0.12);
+        --text-main: #F1F3F6;
+        --text-sub: #B1B8C4;
+        --text-muted: #7C8493;
+        --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      }
+    }
     * { box-sizing: border-box; }
-
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-family: "Rubik", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       line-height: 1.65;
       color: var(--text-main);
       background: var(--bg);
       margin: 0;
       padding: 24px 16px;
     }
-
     .container {
       max-width: 880px;
       margin: 0 auto;
@@ -36,91 +48,99 @@
       border: 1px solid var(--border);
       border-radius: 20px;
       padding: 32px 28px;
-      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      box-shadow: var(--shadow);
     }
-
     header {
       padding-bottom: 18px;
       margin-bottom: 22px;
       border-bottom: 1px solid var(--border);
     }
-
     .badge {
       display: inline-block;
-      background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
-      color: #FFFFFF;
+      background: var(--yellow);
+      color: var(--ink);
       font-size: 0.78rem;
-      font-weight: 600;
-      letter-spacing: 0.03em;
-      padding: 4px 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 5px 14px;
       border-radius: 999px;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
+      transform: rotate(-1.5deg);
+      box-shadow: 0 0 0 3px #FFFFFF, 0 4px 10px rgba(22, 27, 29, 0.12);
     }
-
     h1 {
       color: var(--text-main);
       font-size: 1.75rem;
+      font-weight: 800;
       margin: 0 0 6px 0;
     }
-
     h2 {
-      color: var(--primary);
+      color: var(--text-main);
       font-size: 1.15rem;
-      margin: 24px 0 8px 0;
+      font-weight: 700;
+      margin: 26px 0 8px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-
+    h2::before {
+      content: "";
+      flex: 0 0 auto;
+      width: 6px;
+      height: 20px;
+      border-radius: 999px;
+      background: var(--yellow);
+    }
     p {
       color: var(--text-sub);
       margin: 0 0 10px 0;
     }
-
     .meta {
       color: var(--text-muted);
       font-size: 0.92rem;
       margin: 0;
     }
-
     ul {
       margin: 8px 0 12px 20px;
       padding: 0;
       color: var(--text-sub);
     }
-
     li {
       margin-bottom: 6px;
     }
-
+    li::marker {
+      color: var(--yellow);
+    }
     strong {
       color: var(--text-main);
     }
-
     a {
-      color: var(--primary);
-      text-decoration: none;
-    }
-
-    a:hover {
+      color: var(--text-main);
+      font-weight: 600;
       text-decoration: underline;
+      text-decoration-color: var(--yellow);
+      text-decoration-thickness: 2px;
+      text-underline-offset: 3px;
     }
-
+    a:hover {
+      background: var(--yellow-soft);
+    }
     .callout {
-      background: var(--surface);
-      border-left: 4px solid var(--primary);
+      background: var(--yellow-soft);
+      border-left: 4px solid var(--yellow);
       padding: 12px 16px;
-      border-radius: 8px;
+      border-radius: 12px;
       margin: 12px 0;
       color: var(--text-sub);
     }
-
     address {
       font-style: normal;
       background: var(--surface);
       padding: 14px 16px;
-      border-left: 4px solid var(--primary);
-      border-radius: 8px;
+      border-left: 4px solid var(--yellow);
+      border-radius: 12px;
       color: var(--text-sub);
     }
-
     @media (max-width: 600px) {
       .container {
         padding: 22px 18px;
